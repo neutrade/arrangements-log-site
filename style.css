@@ -340,6 +340,21 @@ html.js .screens img.is-on { opacity: 1; }
 @media (max-width: 700px) {
   .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 }
+/* a caption with a name puts it on its own line, above what the view shows */
+.themes figcaption b { display: block; color: var(--ink-soft); font-weight: 600; }
+
+/* Share of time: words beside one phone, stacked and centred when narrow */
+.share {
+  display: grid; gap: 2.5rem; align-items: center; margin-top: 4rem;
+  grid-template-columns: minmax(0, 1fr) 280px;
+}
+.share h3 { font-size: 1.5rem; margin-bottom: .85rem; text-wrap: balance; }
+.share p { color: var(--ink-soft); max-width: var(--measure); }
+.share .phone { width: 100%; max-width: 280px; }
+@media (max-width: 800px) {
+  .share { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; text-align: center; }
+  .share p, .share .phone { margin-left: auto; margin-right: auto; }
+}
 
 .ipad {
   display: grid; gap: 2.5rem; align-items: center; margin-top: 4rem;
@@ -423,6 +438,18 @@ html.js .screens img.is-on { opacity: 1; }
 .site-foot .wrap { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; align-items: center; }
 .site-foot nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-left: auto; }
 @media (max-width: 640px) { .site-foot nav { margin-left: 0; } }
+
+/* 200% zoom on a phone leaves under 300px: let the header, hero, plan cards
+   and long words wrap rather than scroll the page sideways. Kept below the
+   rules it overrides. */
+@media (max-width: 300px) {
+  .site-head .wrap { flex-wrap: wrap; padding-top: .5rem; padding-bottom: .5rem; }
+  .brand { min-width: 0; }
+  .brand, main { overflow-wrap: anywhere; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .plans .plan, .plans .plan.featured { padding: 1rem .75rem; }
+  .plan-price .amount { font-size: 1.8rem; }
+}
 
 /* ---------- layers ----------
    Every band of the home page is a .panel. With JavaScript each one pins in
