@@ -159,6 +159,7 @@ p:last-child { margin-bottom: 0; }
 .hero .lede {
   font-size: 1.16rem; color: var(--ink-soft); max-width: 32rem;
   margin-bottom: 1.8rem;
+  text-wrap: pretty;
 }
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; }
 .cta-note { font-size: .92rem; color: var(--ink-faint); }
@@ -340,6 +341,23 @@ html.js .screens img.is-on { opacity: 1; }
 @media (max-width: 700px) {
   .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 }
+/* a caption with a name puts it on its own line, above what the view shows */
+.themes figcaption b { display: block; color: var(--ink-soft); font-weight: 600; }
+/* these captions are sentences to read, so not the faint theme-name grey */
+#calendars figcaption { color: var(--ink-soft); }
+
+/* Share of time: words beside one phone, stacked and centred when narrow */
+.share {
+  display: grid; gap: 2.5rem; align-items: center; margin-top: 4rem;
+  grid-template-columns: minmax(0, 1fr) 280px;
+}
+.share h3 { font-size: 1.5rem; margin-bottom: .85rem; text-wrap: balance; }
+.share p { color: var(--ink-soft); max-width: var(--measure); }
+.share .phone { width: 100%; max-width: 280px; }
+@media (max-width: 800px) {
+  .share { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; text-align: center; }
+  .share p, .share .phone { margin-left: auto; margin-right: auto; }
+}
 
 .ipad {
   display: grid; gap: 2.5rem; align-items: center; margin-top: 4rem;
@@ -423,6 +441,27 @@ html.js .screens img.is-on { opacity: 1; }
 .site-foot .wrap { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; align-items: center; }
 .site-foot nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-left: auto; }
 @media (max-width: 640px) { .site-foot nav { margin-left: 0; } }
+
+/* 200% zoom on a phone leaves under 300px: let the header, hero and plan cards
+   wrap rather than scroll the page sideways, give the phones one column, and
+   hyphenate long words. Kept below the rules it overrides. */
+@media (max-width: 300px) {
+  .wrap { padding: 0 1rem; }
+  .site-head .wrap { flex-wrap: wrap; padding-top: .5rem; padding-bottom: .5rem; }
+  .brand { min-width: 0; gap: .4rem; font-size: .9rem; }
+  .brand img { width: 22px; height: 22px; }
+  .brand, main { overflow-wrap: break-word; }
+  /* long words only, so most lines still end on a whole word */
+  main { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 11 4 4; }
+  .themes figcaption { -webkit-hyphens: manual; hyphens: manual; }
+  .btn { padding-left: .8rem; padding-right: .8rem; text-align: center; }
+  /* the guide tables keep whole words and scroll inside their wrapper */
+  .doc .table-wrap { overflow-wrap: normal; -webkit-hyphens: manual; hyphens: manual; }
+  .hero-grid, .themes { grid-template-columns: minmax(0, 1fr); }
+  .plans .plan, .plans .plan.featured { padding: 1rem .75rem; }
+  /* a price is never broken mid-figure */
+  .plan-price .amount { font-size: 1.5rem; white-space: nowrap; }
+}
 
 /* ---------- layers ----------
    Every band of the home page is a .panel. With JavaScript each one pins in

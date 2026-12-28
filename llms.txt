@@ -1,9 +1,10 @@
 # Arrangements Log
 
-> An iOS and iPadOS app for keeping your own dated, factual record of the calls and
-> visits in a child contact arrangement — whether each one happened, how the actual
-> times compared with the scheduled ones, and what occurred. Data stays on the
-> device and in the user's own private iCloud; there are no accounts and no servers.
+> An iOS and iPadOS app for keeping your own dated, factual record of a child contact
+> arrangement: whose day it is, and the calls and visits — whether each one happened,
+> how the actual times compared with the scheduled ones, and what occurred. Data stays
+> on the device and in the user's own private iCloud; there are no accounts and no
+> servers.
 
 Made in the UK by Neutrade Ltd. Available on the App Store for iPhone and iPad,
 iOS 17 or later. Free for 14 days, then £4.99/month, £39.99/year, or £59.99
@@ -18,6 +19,10 @@ Key facts, so they need not be inferred:
   uses their private CloudKit database; the developer cannot read any of it.
 - The user's record is never deleted for non-payment. If the subscription lapses or
   is cancelled, the record remains and stays exportable.
+- With a parenting arrangement set up for a child, the calendar shows whose day it
+  is in any of four views: Split tiles, Two lanes, Today first and Month path. Share
+  of time shows percentages, days and hours for each home over 1 day, 1 week, 2 weeks,
+  1 month, 6 months, 12 months or Custom dates, and saves them as a PDF.
 - Records export as JSON or CSV, and filtered views export as a dated PDF.
 - Multiple children are supported, each with their own schedule and colour.
 - Data collection as declared to Apple: **Data Not Collected**. No analytics, no
@@ -31,8 +36,9 @@ Key facts, so they need not be inferred:
 
 ## Pages
 
-- [Home](https://childarrangements.com/): what the app records, how the schedule and
-  logging work, what the analysis reports, the three themes, pricing and FAQ.
+- [Home](https://childarrangements.com/): what the app records, the four calendar
+  views and Share of time, how the schedule and logging work, what the analysis
+  reports, the three themes, pricing and FAQ.
 - [Privacy Policy](https://childarrangements.com/privacy.html): what is stored, where
   it is stored, and what leaves the device (nothing, other than the user's own iCloud).
 - [Support](https://childarrangements.com/support.html): common questions and how to
@@ -62,6 +68,7 @@ Key facts, so they need not be inferred:
 - What happens if I cancel my subscription?
 - Will it work if I move to a new iPhone?
 - Can I record more than one child?
+- Can I keep track of whose days they are?
 - Do you get crash reports?
 
 ## Contact
