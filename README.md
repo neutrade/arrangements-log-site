@@ -68,7 +68,9 @@ prices, US App Store link) and `noindex`, so it is left out of `sitemap.xml` and
   `ct=us-rabbit-meta` is the campaign name that App Store Connect ▸ Analytics ▸ Campaigns counts installs under. All
   four ads share one name on purpose, because Apple shows a campaign only from 5 installs. Both are fixed text: nothing
   from the page's own address goes into the link. **A new campaign needs a new `ct`.**
-- Its pictures are `assets/start-*.webp`, resized and compressed from real app screens and a sample PDF.
+- Its pictures are `assets/start-*.webp`, resized and compressed from real app screens and a sample PDF: the four
+  calendars, `start-report.webp`, and `start-stats.webp` (the six tiles of the Analysis screen, from a made-up sample
+  record). The sentence above the tiles is the app's own, for that same record, so change the two together.
 
 ## Deliberate choices
 
