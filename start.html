@@ -15,7 +15,8 @@
 .ad-col { max-width: 40rem; text-align: center; }
 .ad-head { padding-top: 1rem; padding-bottom: .9rem; }
 .ad-brand { justify-content: center; }
-.ad-h1 { font-size: clamp(1.4rem, 7.4vw, 2.5rem); line-height: 1.15; letter-spacing: -.025em; margin-bottom: .8rem; text-wrap: balance; }
+.ad-h1 { font-size: clamp(1.4rem, 7.4vw, 2.3rem); line-height: 1.15; letter-spacing: -.025em; margin-bottom: .8rem; text-wrap: balance; }
+@media (min-width: 640px) { .ad-h1 span { display: block; } }
 .ad-lede { color: var(--ink-soft); line-height: 1.5; margin-bottom: 1.2rem; text-wrap: pretty; }
 .ad-btn { justify-content: center; width: 100%; max-width: 24rem; min-height: 3.4rem; border-radius: 999px; text-align: center; line-height: 1.3; }
 .ad-small { font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
@@ -24,12 +25,15 @@
 .ad-help { max-width: 26rem; margin: .4rem auto 0; }
 .ad-help summary { padding: .7rem 0; cursor: pointer; font-size: .95rem; line-height: 1.5; font-weight: 600; }
 .ad-help p { padding-bottom: .5rem; }
+/* style.css hyphenates long words on very narrow screens; the app's name stays whole */
+.ad-help, .ad-caveat { -webkit-hyphens: manual; hyphens: manual; }
 .ad-block { padding: 2rem 0 0; }
 .ad-block h2 { font-size: clamp(1.3rem, 5.6vw, 1.75rem); }
 .ad-fig { margin: 0; }
 .ad-fig figcaption { margin-top: .8rem; text-wrap: balance; }
 .ad-fig figcaption b { display: block; color: var(--ink); }
-.ad-report { width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+/* shows the sheet down to just below its last table row; the rest of the page is blank */
+.ad-report { width: 100%; aspect-ratio: 1200 / 1070; object-fit: cover; object-position: top; border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; }
 /* holds the picture's place before it arrives, and its alt text if it never does */
 .ad-shot { box-sizing: content-box; width: min(248px, 100% - 2px); aspect-ratio: 660 / 1434; margin: 0 auto; }
 .ad-shot img { width: 100%; height: 100%; }
@@ -49,13 +53,13 @@
 </header>
 
 <main id="main" class="wrap ad-col">
-  <h1 class="ad-h1">The calendar shows the plan. The record shows what happened.</h1>
+  <h1 class="ad-h1"><span>The calendar shows the plan.</span> <span>The record shows what happened.</span></h1>
   <p class="ad-lede">A private record of custody and parenting time. Log each call, visit and handoff as it happens. If you ever need the dates, for your attorney or for court, save the ones that matter as a PDF.</p>
   <a class="btn ad-btn" href="https://apps.apple.com/us/app/id6794839974">Get it on the App Store</a>
-  <p class="ad-small ad-price"><b>Free for 14 days, no card needed.</b> Then $4.99 a month, $39.99 a year or $59.99 once.</p>
+  <p class="ad-small ad-price"><b>Free for 14 days, no card needed.</b> Then $4.99 a month, $39.99 a year or $59.99 once. You choose a plan, and nothing starts by itself.</p>
   <details class="ad-help">
     <summary>Button not opening the App Store?</summary>
-    <p class="ad-small">Facebook and Instagram can block it. Tap the ⋯ menu and choose to open this page in your browser, or search the App Store for “Arrangements Log”.</p>
+    <p class="ad-small">Facebook and Instagram can block it. Tap the ⋯ menu and choose to open this page in your browser, or search the App Store for “Arrangements Log.”</p>
   </details>
 
   <section class="ad-block">
