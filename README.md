@@ -64,6 +64,10 @@ prices, US App Store link) and `noindex`, so it is left out of `sitemap.xml` and
 - `?v=tiles`, `lanes`, `today` or `path` picks the calendar picture that matches the ad. Anything else shows `tiles`.
   Once ads are running, the address and these four values must keep working.
 - **Its prices must be changed whenever the US prices change in App Store Connect.**
+- Its App Store link is Apple's campaign link. `pt=129207364` is Neutrade Ltd's provider token and
+  `ct=us-rabbit-meta` is the campaign name that App Store Connect ▸ Analytics ▸ Campaigns counts installs under. All
+  four ads share one name on purpose, because Apple shows a campaign only from 5 installs. Both are fixed text: nothing
+  from the page's own address goes into the link. **A new campaign needs a new `ct`.**
 - Its pictures are `assets/start-*.webp`, resized and compressed from real app screens and a sample PDF.
 
 ## Deliberate choices
@@ -100,7 +104,7 @@ ignore it. **Any new page must get the same line in its `<head>`.**
 banner, iOS/iPadOS Safari itself fetches the app's name, icon and rating from
 Apple. That request comes from the browser, not from anything the page loads.
 
-### Campaign tokens (for later)
+### Campaign tokens
 
 App Store links can carry two campaign tokens, which App Store Connect then
 reports under App Analytics:
@@ -120,9 +124,9 @@ The banner's optional `affiliate-data` parameter can carry the same tokens:
 <meta name="apple-itunes-app" content="app-id=6794839974, affiliate-data=pt=<PROVIDER_TOKEN>&ct=<campaign>">
 ```
 
-**The provider token is not yet known.** Take it from App Store Connect ▸
-Analytics ▸ Campaign link generator. Never guess or invent one. Until it is
-known, the store links and the banner stay without `pt`/`ct`.
+**The provider token is `129207364`**, read from App Store Connect ▸ Analytics ▸
+Campaigns on 1 Jan 2027. So far only the link in `start.html` carries `pt`/`ct`;
+the other store links and the banner stay without them.
 
 ## Local preview
 
