@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6794839974">
+<meta name="robots" content="noindex">
+<title>Arrangements Log: custody and parenting time record for iPhone</title>
+<meta name="description" content="A private record of custody and parenting time, for iPhone and iPad.">
+<link rel="stylesheet" href="style.css">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-64.png" type="image/png">
+<style>
+/* The US ads page: one centered column, built on style.css. */
+.ad-col { max-width: 40rem; text-align: center; }
+.ad-head { padding-top: 1rem; padding-bottom: .9rem; }
+.ad-brand { justify-content: center; }
+.ad-h1 { font-size: clamp(1.4rem, 7.4vw, 2.5rem); line-height: 1.15; letter-spacing: -.025em; margin-bottom: .8rem; text-wrap: balance; }
+.ad-lede { color: var(--ink-soft); line-height: 1.5; margin-bottom: 1.2rem; text-wrap: pretty; }
+.ad-btn { justify-content: center; width: 100%; max-width: 24rem; min-height: 3.4rem; border-radius: 999px; text-align: center; line-height: 1.3; }
+.ad-small { font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
+.ad-price { max-width: 24rem; margin: .8rem auto 0; text-wrap: balance; }
+.ad-price b { color: var(--ink); }
+.ad-help { max-width: 26rem; margin: .4rem auto 0; }
+.ad-help summary { padding: .7rem 0; cursor: pointer; font-size: .95rem; line-height: 1.5; font-weight: 600; }
+.ad-help p { padding-bottom: .5rem; }
+.ad-block { padding: 2rem 0 0; }
+.ad-block h2 { font-size: clamp(1.3rem, 5.6vw, 1.75rem); }
+.ad-fig { margin: 0; }
+.ad-fig figcaption { margin-top: .8rem; text-wrap: balance; }
+.ad-fig figcaption b { display: block; color: var(--ink); }
+.ad-report { width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+/* holds the picture's place before it arrives, and its alt text if it never does */
+.ad-shot { box-sizing: content-box; width: min(248px, 100% - 2px); aspect-ratio: 660 / 1434; margin: 0 auto; }
+.ad-shot img { width: 100%; height: 100%; }
+.ad-points { max-width: 24rem; margin: 1.6rem auto 0; text-align: left; }
+.ad-caveat { border-top: 1px solid var(--line); margin-top: 1.8rem; padding: 1.2rem 0 1.8rem; text-wrap: pretty; }
+.ad-foot { padding: 1.2rem 1rem 1.5rem; color: var(--ink-soft); text-align: center; text-wrap: balance; }
+.ad-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; }
+.ad-foot a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap ad-col ad-head">
+  <div class="brand ad-brand"><img src="assets/icon-64.png" alt="" width="28" height="28"> Arrangements Log</div>
+</header>
+
+<main id="main" class="wrap ad-col">
+  <h1 class="ad-h1">The calendar shows the plan. The record shows what happened.</h1>
+  <p class="ad-lede">A private record of custody and parenting time. Log each call, visit and handoff as it happens. If you ever need the dates, for your attorney or for court, save the ones that matter as a PDF.</p>
+  <a class="btn ad-btn" href="https://apps.apple.com/us/app/id6794839974">Get it on the App Store</a>
+  <p class="ad-small ad-price"><b>Free for 14 days, no card needed.</b> Then $4.99 a month, $39.99 a year or $59.99 once.</p>
+  <details class="ad-help">
+    <summary>Button not opening the App Store?</summary>
+    <p class="ad-small">Facebook and Instagram can block it. Tap the ⋯ menu and choose to open this page in your browser, or search the App Store for “Arrangements Log”.</p>
+  </details>
+
+  <section class="ad-block">
+    <h2>From your log to a dated report</h2>
+    <figure class="ad-fig">
+      <img class="ad-report" src="assets/start-report.webp" width="1200" height="1554" loading="lazy" alt="Page 1 of a sample chronology: a table of ten entries, each with its date, what was arranged and what happened.">
+      <figcaption class="ad-small">A sample with made-up entries. You choose the dates and what goes in.</figcaption>
+    </figure>
+  </section>
+
+  <section class="ad-block">
+    <h2>And whose day it is, at a glance</h2>
+    <figure class="ad-fig">
+      <div class="phone ad-shot" id="shot"><noscript><img src="assets/start-tiles.webp" width="660" height="1434" alt="The Split tiles calendar on an iPhone: a month with each day colored for the home, and handoff days split in two."></noscript></div>
+      <figcaption class="ad-small"><b id="shot-name">Split tiles</b> <span id="shot-line">Both homes, handoffs, calls and visits on one calendar. A split square is a handoff day.</span></figcaption>
+    </figure>
+<script>
+/* Shows the calendar from the ad that was tapped (?v=). The address only picks a row of this list: nothing from it
+   is written into the page, kept or passed on. The picture is made here so that only the chosen one is downloaded. */
+(function () {
+  var views = {
+    tiles: ['assets/start-tiles.webp', 'The Split tiles calendar on an iPhone: a month with each day colored for the home, and handoff days split in two.',
+      'Split tiles', 'Both homes, handoffs, calls and visits on one calendar. A split square is a handoff day.'],
+    lanes: ['assets/start-lanes.webp', 'The Two lanes calendar on an iPhone: a column for each home, with handoff times marked between them.',
+      'Two lanes', 'Two homes side by side. See each handoff, to the hour.'],
+    today: ['assets/start-today.webp', 'The Today first calendar on an iPhone: who the child is with now, until when, and the week ahead.',
+      'Today first', 'Who they’re with now, and when that changes.'],
+    path: ['assets/start-path.webp', 'The Month path calendar on an iPhone: the month as one winding path, colored for each home.',
+      'Month path', 'One path from home to home, day by day.']
+  };
+  var asked = new URLSearchParams(location.search).get('v');
+  var view = Object.prototype.hasOwnProperty.call(views, asked) ? views[asked] : views.tiles;
+  var img = document.createElement('img');
+  img.width = 660;
+  img.height = 1434;
+  img.alt = view[1];
+  img.src = view[0];
+  document.getElementById('shot').appendChild(img);
+  document.getElementById('shot-name').textContent = view[2];
+  document.getElementById('shot-line').textContent = view[3];
+})();
+</script>
+    <ul class="ticks ad-points">
+      <li>Planned times next to actual times</li>
+      <li>No account. Your entries stay on your iPhone or iPad and in your own iCloud</li>
+      <li>We can’t read what you write</li>
+    </ul>
+  </section>
+
+  <p class="ad-small ad-caveat">Arrangements Log is a record-keeping tool, not legal advice. Whether anything you record is useful or admissible is a matter for your attorney and the court.</p>
+</main>
+
+<footer class="site-foot ad-foot">
+  <p>Arrangements Log is made in the UK by Neutrade Ltd.</p>
+  <nav aria-label="Footer">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="support.html">Support</a>
+    <a href="mailto:md@neutrade.co.uk">Email us</a>
+  </nav>
+</footer>
+
+</body>
+</html>

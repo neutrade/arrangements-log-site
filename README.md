@@ -40,6 +40,7 @@ ever change those URLs, update:
 
 ```
 index.html    the whole site — one page
+start.html    landing page for the US ads (see below)
 style.css     all styles; palette taken from the app icon
 assets/       icon at 3 sizes + web-sized screenshots
 ```
@@ -54,6 +55,16 @@ sips --resampleWidth 1000 "<src>.png" --out assets/ipad-home.png
 
 Re-run those if the app's design changes, so the site never shows a screen the
 shipped app doesn't have.
+
+## start.html, the US ads page
+
+`childarrangements.com/start` is where the Facebook and Instagram ads land. It is US-only (American English, US
+prices, US App Store link) and `noindex`, so it is left out of `sitemap.xml` and `llms.txt` on purpose.
+
+- `?v=tiles`, `lanes`, `today` or `path` picks the calendar picture that matches the ad. Anything else shows `tiles`.
+  Once ads are running, the address and these four values must keep working.
+- **Its prices must be changed whenever the US prices change in App Store Connect.**
+- Its pictures are `assets/start-*.webp`, resized and compressed from real app screens and a sample PDF.
 
 ## Deliberate choices
 
